@@ -4,7 +4,7 @@ import { META } from '../data/meta';
 import { range } from '../data/range';
 
 // Only our window cakes (the standard large cakes we have in store on the day) can be ordered online. Custom cakes are by phone or in store.
-const cakes = range.find((c) => c.id === 'large')!.items;
+const cakes = range.find((c) => c.id === 'large')!.items.filter((c) => c.orderable !== false);
 ---
 <Layout route="order" title={META['order'].title} description={META['order'].description}>
 <div class="page-head">
