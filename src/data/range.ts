@@ -19,7 +19,7 @@ export interface RangeCategory {
   id: string;
   title: string;
   intro?: string;
-  photo?: { src: string; alt: string; width: number; height: number };
+  photo?: { src: string; alt: string; width: number; height: number; position?: string };
   items: RangeItem[];
 }
 
@@ -80,7 +80,7 @@ export const range: RangeCategory[] = [
     id: 'cannoli',
     title: 'Cannoli',
     intro: 'Fried sweet shells, filled with the filling of your choice.',
-    photo: { src: '/images/cannoli.jpg', alt: 'A box of cannoli with different fillings, dusted with icing sugar', width: 900, height: 1019 },
+    photo: { src: '/images/cannoli-piping-wide.jpg', alt: 'Piping pistachio cream into a freshly fried cannoli shell', width: 1800, height: 1200, position: 'center 60%' },
     items: [
       { name: 'Ricotta Cannoli', image: '/images/range/cannoli-ricotta.jpg' },
       { name: 'Vanilla Cannoli', image: '/images/range/cannoli-vanilla.jpg' },
