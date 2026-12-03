@@ -13,6 +13,8 @@ export interface RangeItem {
   image?: string;
   /** false keeps a large cake off the online order form. */
   orderable?: boolean;
+  /** Not kept in store. Shows the phone or in store note under the name and keeps the cake off the online order form. */
+  madeToOrder?: boolean;
 }
 
 export interface RangeCategory {
@@ -32,10 +34,11 @@ export const range: RangeCategory[] = [
       { name: 'Tiramisu Cake', description: 'Layers of vanilla sponge and mascarpone cream, soaked in coffee.', image: '/images/range/tiramisu-cake.jpg' },
       { name: 'Black Forest Cake', description: 'Layers of chocolate sponge, cherry jam and fresh cream, soaked in cherry juice.', image: '/images/range/black-forest-cake.jpg' },
       { name: 'Vanilla Saint Honoré Cake', description: 'Puff pastry shell filled with vanilla custard, topped with vanilla profiteroles.', image: '/images/range/vanilla-saint-honore-cake.jpg' },
-      { name: 'Golden Gaytime Saint Honoré Cake', description: 'Puff pastry shell filled with Golden Gaytime custard, topped with Golden Gaytime profiteroles.', image: '/images/range/golden-gaytime-saint-honore-cake.jpg' },
-      { name: 'Rocher Saint Honoré Cake', description: 'Puff pastry shell filled with Ferrero Rocher custard, topped with Ferrero Rocher profiteroles.', containsNuts: true, image: '/images/range/rocher-saint-honore-cake.jpg' },
-      { name: 'Biscoff Saint Honoré Cake', description: 'Puff pastry shell filled with Biscoff custard, topped with Biscoff profiteroles.', image: '/images/range/biscoff-saint-honore-cake.jpg' },
+      { name: 'Golden Gaytime Saint Honoré Cake', description: 'Puff pastry shell filled with Golden Gaytime custard, topped with Golden Gaytime profiteroles.', madeToOrder: true, image: '/images/range/golden-gaytime-saint-honore-cake.jpg' },
+      { name: 'Rocher Saint Honoré Cake', description: 'Puff pastry shell filled with Ferrero Rocher custard, topped with Ferrero Rocher profiteroles.', containsNuts: true, madeToOrder: true, image: '/images/range/rocher-saint-honore-cake.jpg' },
+      { name: 'Biscoff Saint Honoré Cake', description: 'Puff pastry shell filled with Biscoff custard, topped with Biscoff profiteroles.', madeToOrder: true, image: '/images/range/biscoff-saint-honore-cake.jpg' },
       { name: 'Baked Ricotta Cake', description: 'Baked shortbread pastry filled with sweet ricotta.', image: '/images/range/baked-ricotta-cake.jpg' },
+      { name: 'Baked Nutella Ricotta Cake', description: 'Baked shortbread pastry filled with sweet ricotta and Nutella.', containsNuts: true, image: '/images/range/baked-nutella-ricotta-cake.jpg' },
       { name: 'Blueberry Ricotta Tart', description: 'Baked shortbread pastry filled with sweet ricotta, topped with blueberry.', image: '/images/range/blueberry-ricotta-tart.jpg' },
       { name: 'Caramel Ricotta Tart', description: 'Baked shortbread pastry filled with sweet ricotta, topped with caramel.', image: '/images/range/caramel-ricotta-tart.jpg' },
       { name: 'Mars Bar Ricotta Tart', description: 'Baked shortbread pastry filled with sweet ricotta, topped with caramel and Nutella.', containsNuts: true, image: '/images/range/mars-bar-ricotta-tart.jpg' },
@@ -47,7 +50,10 @@ export const range: RangeCategory[] = [
       { name: 'Red Velvet Mud Cake', description: 'Rich red velvet mud cake. Available in 6 and 10 person sizes.', image: '/images/range/red-velvet-mud-cake.jpg' },
       { name: 'Fruit Flan', description: 'Shortbread shell filled with vanilla custard, topped with fresh fruit.', image: '/images/range/fruit-flan-cake.jpg' },
       { name: 'Lemon Meringue Cake', description: 'Shortbread shell filled with lemon curd, topped with meringue.', image: '/images/range/lemon-meringue-cake.jpg' },
+      { name: 'Pavlova', description: 'Layered meringue, fruit and fresh cream. Available in berry or passionfruit, in 6 and 10 person sizes.', image: '/images/range/pavlova.jpg' },
       { name: 'Custard Log Cake', description: 'Sugared donut filled with vanilla custard.', image: '/images/range/custard-log-cake.jpg' },
+      { name: 'Custard Biscoff Log Cake', description: 'Sugared donut filled with vanilla custard, topped with Biscoff spread and biscuits.', image: '/images/range/biscoff-custard-log-cake.jpg' },
+      { name: 'Kinder Custard Log Cake', description: 'Sugared donut filled with custard, topped with wafer pieces and Kinder chocolate.', containsNuts: true, image: '/images/range/kinder-custard-log-cake.jpg' },
       { name: 'Biscoff Guglhof Cake', description: 'Tea cake mixed and coated with Biscoff spread.', image: '/images/range/biscoff-guglhof-cake.jpg' },
       { name: 'Plain Guglhof Cake', description: 'Vanilla and chocolate swirl tea cake, dusted in icing sugar.', image: '/images/range/plain-guglhof-cake.jpg' },
       { name: 'Apple Pie', description: 'Shortbread pastry filled with apple chunks.', image: '/images/range/apple-pie-cake.jpg' },
@@ -62,7 +68,7 @@ export const range: RangeCategory[] = [
       { name: 'Sfogliatelle', description: 'Flaky pastry filled with sweet ricotta and orange citrus.', image: '/images/range/sfogliatelle.jpg' },
       { name: 'Baked Ricotta Cakes', description: 'Baked shortbread pastry filled with sweet ricotta. Other flavours are mixed into the ricotta.', image: '/images/range/baked-ricotta-cakes.jpg' },
       { name: 'Tiramisu Dome', description: 'Layered sponge soaked in coffee, with mascarpone cream and a dusting of cocoa.', image: '/images/range/tiramisu-dome.jpg' },
-      { name: 'Custard Tart', description: 'Shortbread pastry filled with custard.', image: '/images/range/custard-tart.jpg' },
+      { name: 'Custard Tart', description: 'Shortbread pastry filled with custard. More varieties available in store.', image: '/images/range/custard-tart.jpg' },
       { name: 'Custard Log', description: 'Sugared donut filled with vanilla custard.', image: '/images/range/custard-log.jpg' },
       { name: 'Fruit Flan', description: 'Shortbread shell filled with vanilla custard, topped with fresh fruit.', image: '/images/range/fruit-flan.jpg' },
       { name: 'Lemon Meringue Cake', description: 'Shortbread tart filled with lemon curd, topped with meringue.', image: '/images/range/lemon-meringue-tart.jpg' },

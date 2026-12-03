@@ -51,6 +51,11 @@ const current = (r: Props['route']) => (r === route ? 'page' : undefined);
     "postalCode": "2171",
     "addressCountry": "AU"
   },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Friday", "Saturday"], "opens": "08:00", "closes": "17:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "08:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "16:00" }
+  ],
   "areaServed": [
     { "@type": "Place", "name": "South West Sydney" },
     { "@type": "State", "name": "New South Wales" }

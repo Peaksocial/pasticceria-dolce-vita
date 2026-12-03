@@ -35,6 +35,7 @@ import { range } from '../data/range';
                 ? <div class="ph"><img src={item.image} alt="" loading="lazy"></div>
                 : <div class="ph ph--empty" aria-hidden="true"></div>}
               <div class="item-head"><h3>{item.name}</h3></div>
+              {item.madeToOrder && <p class="made-to-order">Made to order. Order by phone or in store only.</p>}
               {item.description && <p>{item.description}</p>}
               {item.containsNuts && <span class="tag">Contains nuts</span>}
             </li>
@@ -43,7 +44,7 @@ import { range } from '../data/range';
       </div>
     ))}
 
-    <p class="range-note">What&rsquo;s in the cabinet varies from day to day. If you&rsquo;re after something in particular, call us on <a href="tel:+61478774466">0478 774 466</a> before you come in.</p>
+    <p class="range-note"><strong>Many more varieties available in store.</strong> Come in and see us at Carnes Hill Marketplace. What&rsquo;s in the cabinet varies from day to day. If you&rsquo;re after something in particular, call us on <a href="tel:+61478774466">0478 774 466</a> before you come in.</p>
   </div>
 </section>
 <section class="cta on-mist">

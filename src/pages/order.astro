@@ -3,8 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import { META } from '../data/meta';
 import { range } from '../data/range';
 
-// Only our window cakes (the standard large cakes we have in store on the day) can be ordered online. Custom cakes are by phone or in store.
-const cakes = range.find((c) => c.id === 'large')!.items.filter((c) => c.orderable !== false);
+// Only our window cakes (the standard large cakes we have in store on the day) can be ordered online. Custom and made to order cakes are by phone or in store.
+const cakes = range.find((c) => c.id === 'large')!.items.filter((c) => c.orderable !== false && !c.madeToOrder);
 ---
 <Layout route="order" title={META['order'].title} description={META['order'].description}>
 <div class="page-head">
@@ -58,7 +58,7 @@ const cakes = range.find((c) => c.id === 'large')!.items.filter((c) => c.orderab
               <div class="field wide">
                 <label for="f-details">Notes<span class="opt">optional</span></label>
                 <textarea id="f-details" name="details" aria-describedby="h-details"></textarea>
-                <p class="hint" id="h-details">Allergies, or anything else we should know.</p>
+                <p class="hint" id="h-details">Size or flavour if there&rsquo;s a choice, allergies, or anything else we should know.</p>
               </div>
             </div>
           </fieldset>
