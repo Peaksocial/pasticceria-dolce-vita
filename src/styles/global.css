@@ -252,7 +252,7 @@ h1:focus,main:focus{outline:none}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:40px 26px}
 .items h3{font-size:1.25rem}
 .items p{margin-top:6px;color:var(--stone);font-size:1.0625rem;line-height:1.5}
-.items .made-to-order{color:var(--gold-deep);font-weight:500}
+.items .made-to-order{color:#000;font-weight:700}
 .item-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .price{font-weight:600;color:var(--gold-deep);white-space:nowrap}
 .tag{display:inline-block;margin-top:10px;padding:3px 10px;border:1px solid #B79A6C;border-radius:999px;font-size:.88rem;color:var(--gold-deep)}
