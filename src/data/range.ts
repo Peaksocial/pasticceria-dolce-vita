@@ -67,6 +67,8 @@ export const range: RangeCategory[] = [
       { name: 'Vanilla Slice', description: 'Layers of flaky puff pastry and vanilla custard.', image: '/images/range/vanilla-slice.jpg' },
       { name: 'Sfogliatelle', description: 'Flaky pastry filled with sweet ricotta and orange citrus.', image: '/images/range/sfogliatelle.jpg' },
       { name: 'Baked Ricotta Cakes', description: 'Baked shortbread pastry filled with sweet ricotta. Other flavours are mixed into the ricotta.', image: '/images/range/baked-ricotta-cakes.jpg' },
+      { name: 'Baked Ricotta Biscoff Cake', description: 'Baked shortbread pastry filled with sweet ricotta, topped with Biscoff and a Biscoff biscuit.', image: '/images/range/baked-ricotta-biscoff-cake.jpg' },
+      { name: 'Baked Ricotta Pistachio Cake', description: 'Baked shortbread pastry filled with sweet ricotta, topped with pistachio cream and crushed pistachios.', containsNuts: true, image: '/images/range/baked-ricotta-pistachio-cake.jpg' },
       { name: 'Tiramisu Dome', description: 'Layered sponge soaked in coffee, with mascarpone cream and a dusting of cocoa.', image: '/images/range/tiramisu-dome.jpg' },
       { name: 'Custard Tart', description: 'Shortbread pastry filled with custard. More varieties available in store.', image: '/images/range/custard-tart.jpg' },
       { name: 'Custard Log', description: 'Sugared donut filled with vanilla custard.', image: '/images/range/custard-log.jpg' },
