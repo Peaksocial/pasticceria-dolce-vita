@@ -1,5 +1,5 @@
 /* ---------- Settings ---------- */
-const FORM_ENDPOINT = '';   // Where order requests are sent, e.g. an n8n webhook URL. Leave empty for preview mode.
+const FORM_ENDPOINT = 'https://n8n.creativepeaksocial.com/webhook/dolce-vita-contact-form';   // Where order requests are sent, e.g. an n8n webhook URL. Leave empty for preview mode.
 
 /* ---------- Order form ---------- */
 const doc = document;
