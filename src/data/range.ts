@@ -15,6 +15,8 @@ export interface RangeItem {
   orderable?: boolean;
   /** Not kept in store. Shows the phone or in store note under the name and keeps the cake off the online order form. */
   madeToOrder?: boolean;
+  /** Large cakes only: how many people it serves, shown on the order form. Defaults to '10'. */
+  serves?: string;
 }
 
 export interface RangeCategory {
@@ -51,12 +53,12 @@ export const range: RangeCategory[] = [
       { name: 'Fruit Flan', description: 'Shortbread shell filled with vanilla custard, topped with fresh fruit.', image: '/images/range/fruit-flan-cake.jpg' },
       { name: 'Lemon Meringue Cake', description: 'Shortbread shell filled with lemon curd, topped with meringue.', image: '/images/range/lemon-meringue-cake.jpg' },
       { name: 'Pavlova', description: 'Layered meringue, fruit and fresh cream. Available in berry or passionfruit, in 6 and 10 person sizes.', image: '/images/range/pavlova.jpg' },
-      { name: 'Custard Log Cake', description: 'Sugared donut filled with vanilla custard.', image: '/images/range/custard-log-cake.jpg' },
-      { name: 'Custard Biscoff Log Cake', description: 'Sugared donut filled with vanilla custard, topped with Biscoff spread and biscuits.', image: '/images/range/biscoff-custard-log-cake.jpg' },
-      { name: 'Kinder Custard Log Cake', description: 'Sugared donut filled with custard, topped with wafer pieces and Kinder chocolate.', containsNuts: true, image: '/images/range/kinder-custard-log-cake.jpg' },
-      { name: 'Biscoff Guglhof Cake', description: 'Tea cake mixed and coated with Biscoff spread.', image: '/images/range/biscoff-guglhof-cake.jpg' },
-      { name: 'Plain Guglhof Cake', description: 'Vanilla and chocolate swirl tea cake, dusted in icing sugar.', image: '/images/range/plain-guglhof-cake.jpg' },
-      { name: 'Apple Pie', description: 'Shortbread pastry filled with apple chunks.', image: '/images/range/apple-pie-cake.jpg' },
+      { name: 'Custard Log Cake', serves: '6-8', description: 'Sugared donut filled with vanilla custard.', image: '/images/range/custard-log-cake.jpg' },
+      { name: 'Custard Biscoff Log Cake', serves: '6-8', description: 'Sugared donut filled with vanilla custard, topped with Biscoff spread and biscuits.', image: '/images/range/biscoff-custard-log-cake.jpg' },
+      { name: 'Kinder Custard Log Cake', serves: '6-8', description: 'Sugared donut filled with custard, topped with wafer pieces and Kinder chocolate.', containsNuts: true, image: '/images/range/kinder-custard-log-cake.jpg' },
+      { name: 'Biscoff Guglhof Cake', serves: '6-8', description: 'Tea cake mixed and coated with Biscoff spread.', image: '/images/range/biscoff-guglhof-cake.jpg' },
+      { name: 'Plain Guglhof Cake', serves: '6-8', description: 'Vanilla and chocolate swirl tea cake, dusted in icing sugar.', image: '/images/range/plain-guglhof-cake.jpg' },
+      { name: 'Apple Pie', serves: '6-8', description: 'Shortbread pastry filled with apple chunks.', image: '/images/range/apple-pie-cake.jpg' },
     ],
   },
   {

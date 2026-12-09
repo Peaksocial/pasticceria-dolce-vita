@@ -40,10 +40,11 @@ const cakes = range.find((c) => c.id === 'large')!.items.filter((c) => c.orderab
             <div class="fields">
               <div class="field wide">
                 <label for="f-type">Which cake would you like?</label>
-                <select id="f-type" name="type" required aria-describedby="h-type e-type">
+                <select id="f-type" name="type" required aria-describedby="h-type s-type e-type">
                   <option value="">Choose a cake</option>
-                  {cakes.map((c) => <option>{c.name}</option>)}
+                  {cakes.map((c) => <option data-serves={c.serves ?? '10'}>{c.name}</option>)}
                 </select>
+                <p class="hint serves-note" id="s-type" aria-live="polite" hidden></p>
                 <p class="hint" id="h-type">Looking for a custom cake? Please call us or come in store.</p>
                 <p class="err" id="e-type"></p>
               </div>
@@ -52,13 +53,14 @@ const cakes = range.find((c) => c.id === 'large')!.items.filter((c) => c.orderab
                 <input type="text" id="f-occasion" name="occasion" autocomplete="off" placeholder="Birthday, Christmas">
               </div>
               <div class="field">
-                <label for="f-serves">Number of people<span class="opt">optional</span></label>
-                <input type="number" id="f-serves" name="serves" min="1" max="1000" inputmode="numeric">
+                <label for="f-message">Message on cake<span class="opt">optional</span></label>
+                <input type="text" id="f-message" name="message" maxlength="25" autocomplete="off" placeholder="Happy Birthday Maria" aria-describedby="h-message">
+                <p class="hint" id="h-message"><span id="message-count">0</span>/25 characters</p>
               </div>
               <div class="field wide">
                 <label for="f-details">Notes<span class="opt">optional</span></label>
                 <textarea id="f-details" name="details" aria-describedby="h-details"></textarea>
-                <p class="hint" id="h-details">Size or flavour if there&rsquo;s a choice, allergies, or anything else we should know.</p>
+                <p class="hint" id="h-details">Flavour if there&rsquo;s a choice, allergies, or anything else we should know.</p>
               </div>
             </div>
           </fieldset>
@@ -109,11 +111,11 @@ const cakes = range.find((c) => c.id === 'large')!.items.filter((c) => c.orderab
         </form>
 
         <div class="done" id="order-done" tabindex="-1" hidden>
-          <h3>Order request sent</h3>
+          <h3>Your request has been sent</h3>
           <p id="done-msg"></p>
           <dl class="summary" id="done-summary"></dl>
           <p class="preview-note" id="preview-note" hidden>Preview only: this form isn&rsquo;t connected yet, so nothing was sent.</p>
-          <button class="btn btn-outline" type="button" id="again-btn">Send another request</button>
+          <button class="btn btn-outline" type="button" id="again-btn">Want to make another request?</button>
         </div>
       </div>
     </div>

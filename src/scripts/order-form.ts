@@ -14,6 +14,16 @@ function iso(d: Date) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '
 const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
 dateEl.min = iso(tomorrow);
 
+/* Serve size follows the chosen cake: customers don't pick it. */
+const typeEl = $<HTMLSelectElement>('#f-type'), servesNote = $('#s-type');
+function servesFor() { const o = typeEl.selectedOptions[0]; return o && o.value ? o.dataset.serves || '10' : ''; }
+function showServes() { const s = servesFor(); servesNote.textContent = s ? 'Serves ' + s + ' people.' : ''; servesNote.hidden = !s; }
+typeEl.addEventListener('change', showServes);
+
+const messageEl = $<HTMLInputElement>('#f-message'), messageCount = $('#message-count');
+function countMessage() { messageCount.textContent = String(messageEl.value.length); }
+messageEl.addEventListener('input', countMessage);
+
 function field(id: string) { return doc.getElementById('f-' + id) as HTMLInputElement; }
 function setErr(id: string, msg: string) {
   const el = field(id), box = doc.getElementById('e-' + id)!;
@@ -53,7 +63,8 @@ function showDone(data: Record<string, string>) {
   $('#done-msg').textContent = 'Thanks, ' + data.name.split(' ')[0] + '. We’ll call or email to confirm the details and price.';
   const rows = [
     ['Cake', data.type + (data.occasion ? ' (' + data.occasion + ')' : '')],
-    ['For', data.serves ? data.serves + ' people' : ''],
+    ['Serves', data.serves ? data.serves + ' people' : ''],
+    ['Message', data.message],
     ['Pickup', niceDate(data.date) + ' at ' + niceTime(data.time) + '\nCarnes Hill Marketplace'],
     ['Notes', data.details],
     ['Contact', data.phone + '\n' + data.email]
@@ -82,7 +93,9 @@ form.addEventListener('submit', function (e) {
   if (val('company')) return; // spam trap
 
   const data: Record<string, string> = {};
-  ['type', 'occasion', 'serves', 'details', 'date', 'time', 'name', 'phone', 'email'].forEach(function (k) { data[k] = val(k); });
+  ['type', 'occasion', 'message', 'details', 'date', 'time', 'name', 'phone', 'email'].forEach(function (k) { data[k] = val(k); });
+  data.message = data.message.slice(0, 25);
+  data.serves = servesFor();
 
   if (!FORM_ENDPOINT) { showDone(data); return; }
 
@@ -99,6 +112,7 @@ form.addEventListener('submit', function (e) {
 
 $('#again-btn').addEventListener('click', function () {
   form.reset();
+  showServes(); countMessage();
   done.hidden = true; form.hidden = false;
   $('#f-type').focus();
 });
